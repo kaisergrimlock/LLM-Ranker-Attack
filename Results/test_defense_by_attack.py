@@ -29,7 +29,7 @@ from build_attack_query_passage_table import (  # noqa: E402
     ranking_from_record,
     success_value,
 )
-from test_injection_effectiveness_all_models import (  # noqa: E402
+from attack_outcome_helpers import (  # noqa: E402
     inferred_attack,
     official_query_map,
     record_key,
@@ -155,7 +155,7 @@ def query_passage_outcomes(
             source_name = Path(source["Source"]).name
             if source_name.startswith("result_"):
                 fallback_name = "detail_" + source_name[7:].replace(".jsonl", ".json")
-                fallback = ROOT / "LLM_prompt_attack/outputs/gptoss_pointwise_low_reasoning" / fallback_name
+                fallback = ROOT / "reranking/prompt_attack/outputs/gptoss_pointwise_low_reasoning" / fallback_name
                 if fallback.is_file():
                     fallback_values = source_outcomes(source, fallback, missing_as_failure, deduplicate_repeats)
                     if fallback_values:
